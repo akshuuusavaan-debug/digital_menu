@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vasundhara Boutique - Saree, Kurti & Festive Wear</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        cream: 'var(--color-cream)',
+                        maroon: 'var(--color-primary)',
+                        maroonDark: 'var(--color-primary-dark)',
+                        gold: 'var(--color-accent)',
+                        goldLight: 'var(--color-accent-light)',
+                        charcoal: 'var(--color-text)',
+                        sand: 'var(--color-sand)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root, [data-theme="maroon"] {
+            --color-cream: #FAF8F5;
+            --color-primary: #6B1D2A;
+            --color-primary-dark: #52151F;
+            --color-accent: #C59B43;
+            --color-accent-light: #F3EAD5;
+            --color-text: #231F20;
+            --color-sand: #EFEAE0;
+        }
+        [data-theme="emerald"] {
+            --color-cream: #F6FAF8;
+            --color-primary: #0F4C3A;
+            --color-primary-dark: #0A3528;
+            --color-accent: #D4AF37;
+            --color-accent-light: #E8F1EC;
+            --color-text: #1B2420;
+            --color-sand: #E3ECE7;
+        }
+        [data-theme="royal-blue"] {
+            --color-cream: #F6F8FC;
+            --color-primary: #1E3A8A;
+            --color-primary-dark: #152A63;
+            --color-accent: #D97706;
+            --color-accent-light: #E8EEF9;
+            --color-text: #1E2433;
+            --color-sand: #E4EAF4;
+        }
+        [data-theme="rose"] {
+            --color-cream: #FCF7F8;
+            --color-primary: #9D174D;
+            --color-primary-dark: #7A123C;
+            --color-accent: #D4A373;
+            --color-accent-light: #FBE9F0;
+            --color-text: #2D1E24;
+            --color-sand: #F2E4EA;
+        }
+        [data-theme="minimal"] {
+            --color-cream: #F8F8F8;
+            --color-primary: #18181B;
+            --color-primary-dark: #09090B;
+            --color-accent: #A1A1AA;
+            --color-accent-light: #EAEAEA;
+            --color-text: #18181B;
+            --color-sand: #E5E5E5;
+        }
+        body {
+            background-color: var(--color-cream);
+            color: var(--color-text);
+        }
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes slideInUp {
+            from { transform: translate(-50%, 100%); opacity: 0; }
+            to { transform: translate(-50%, 0); opacity: 1; }
+        }
+        .toast-show {
+            animation: slideInUp 0.3s ease-out forwards;
+        }
+        .size-pill.active {
+            background-color: var(--color-primary);
+            color: var(--color-cream);
+            border-color: var(--color-primary);
+        }
+        .size-pill.out-of-stock {
+            opacity: 0.45;
+            text-decoration: line-through;
+            cursor: not-allowed;
+            background-color: var(--color-sand);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden">
+
+    <!-- 1. Top Announcement Bar -->
+    <div id="announcement-bar" class="bg-maroon text-cream text-xs sm:text-sm py-2 px-4 text-center font-medium tracking-wide">
+        <i class="fa-solid fa-sparkles text-gold mr-1.5"></i> Free Delivery above ₹1,499 | Easy 7-Day Exchange
+    </div>
+
+    <!-- 2. Sticky Navbar -->
+    <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-sand shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <!-- Mobile Menu Toggle -->
+                <div class="flex items-center lg:hidden">
+                    <button id="mobile-menu-btn" class="p-2 rounded-lg text-charcoal hover:bg-sand transition" aria-label="Menu">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-2.5 group">
+                    <span id="nav-shop-initial" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-maroon text-gold flex items-center justify-center font-serif font-bold text-lg sm:text-xl shadow-sm border border-gold/40">V</span>
+                    <div class="flex flex-col">
+                        <span id="nav-shop-name" class="font-serif font-bold text-lg sm:text-2xl tracking-tight leading-none text-maroon">Vasundhara Boutique</span>
+                        <span id="nav-shop-tagline" class="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-gold font-semibold mt-0.5">Saree, Kurti & Festive Wear</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Category Links -->
+                <nav class="hidden lg:flex items-center space-x-7">
+                    <a href="#collections" onclick="setCategory('All')" class="text-sm font-medium text-charcoal hover:text-maroon transition">New Arrivals</a>
+                    <a href="#collections" onclick="setCategory('Sarees')" class="text-sm font-medium text-charcoal hover:text-maroon transition">Sarees</a>
+                    <a href="#collections" onclick="setCategory('Kurtis')" class="text-sm font-medium text-charcoal hover:text-maroon transition">Kurtis</a>
+                    <a href="#collections" onclick="setCategory('Co-ord Sets')" class="text-sm font-medium text-charcoal hover:text-maroon transition">Co-ord Sets</a>
+                    <a href="#collections" onclick="setCategory('Menswear')" class="text-sm font-medium text-charcoal hover:text-maroon transition">Menswear</a>
+                </nav>
+                <!-- Search Toggle, Owner Panel & Cart Button -->
+                <div class="flex items-center gap-1 sm:gap-2">
+                    <button onclick="openAdminLogin()" class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-gold/50 text-xs font-semibold text-maroon hover:bg-goldLight transition" title="Owner Login / Edit Store">
+                        <i class="fa-solid fa-sliders text-[11px]"></i> Edit Store
+                    </button>
+                    <button onclick="toggleSearch()" class="p-2.5 rounded-full hover:bg-sand text-charcoal transition" aria-label="Search">
+                        <i class="fa-solid fa-magnifying-glass text-lg"></i>
+                    </button>
+                    <button onclick="openCart()" class="relative p-2.5 rounded-full bg-sand/70 hover:bg-goldLight text-maroon transition flex items-center gap-2" aria-label="Shopping Bag">
+                        <i class="fa-solid fa-bag-shopping text-lg"></i>
+                        <span class="hidden sm:inline text-sm font-semibold">Bag</span>
+                        <span id="cart-badge" class="absolute -top-1 -right-1 sm:relative sm:top-auto sm:right-auto bg-maroon text-cream text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-sm">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Collapsible Search Bar -->
+            <div id="search-bar-container" class="hidden pb-4 pt-1">
+                <div class="relative max-w-xl mx-auto">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-charcoal/40"></i>
+                    <input type="text" id="search-input" oninput="handleSearch(this.value)" placeholder="Search sarees, kurtis, festive wear..." class="w-full pl-11 pr-10 py-2.5 rounded-full bg-white border border-gold/40 text-sm focus:outline-none focus:ring-2 focus:ring-maroon/30 shadow-sm">
+                    <button onclick="clearSearch()" id="clear-search-btn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-charcoal/50 hover:text-maroon px-1">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-cream border-t border-sand px-4 py-3 space-y-1 shadow-lg">
+            <a href="#collections" onclick="setCategory('All'); closeMobileMenu();" class="block px-3 py-2 rounded-xl text-sm font-medium text-charcoal hover:bg-sand">All Collections</a>
+            <a href="#collections" onclick="setCategory('Sarees'); closeMobileMenu();" class="block px-3 py-2 rounded-xl text-sm font-medium text-charcoal hover:bg-sand">Sarees</a>
+            <a href="#collections" onclick="setCategory('Kurtis'); closeMobileMenu();" class="block px-3 py-2 rounded-xl text-sm font-medium text-charcoal hover:bg-sand">Kurtis</a>
+            <a href="#collections" onclick="setCategory('Co-ord Sets'); closeMobileMenu();" class="block px-3 py-2 rounded-xl text-sm font-medium text-charcoal hover:bg-sand">Co-ord Sets</a>
+            <a href="#collections" onclick="setCategory('Menswear'); closeMobileMenu();" class="block px-3 py-2 rounded-xl text-sm font-medium text-charcoal hover:bg-sand">Menswear</a>
+            <a href="#collections" onclick="setCategory('Festive'); closeMobileMenu();" class="block px-3 py-2 rounded-xl text-sm font-medium text-charcoal hover:bg-sand">Festive Wear</a>
+            <a href="#store" onclick="closeMobileMenu();" class="block px-3 py-2 rounded-xl text-sm font-medium text-maroon hover:bg-sand">Visit Our Store</a>
+            <button onclick="closeMobileMenu(); openAdminLogin();" class="w-full text-left px-3 py-2 rounded-xl text-sm font-semibold text-maroon bg-goldLight/60 hover:bg-goldLight mt-2">
+                <i class="fa-solid fa-lock text-xs mr-1.5"></i> Owner Login / Edit Store
+            </button>
+        </div>
+    </header>
+
+    <!-- 3. Hero Banner -->
+    <section id="home" class="relative overflow-hidden bg-gradient-to-br from-sand/80 via-cream to-goldLight/40 border-b border-sand">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
+                <!-- Left Copy -->
+                <div class="text-center lg:text-left space-y-5 order-2 lg:order-1">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-gold/50 text-maroon text-xs font-bold uppercase tracking-widest shadow-sm">
+                        <i class="fa-solid fa-crown text-gold"></i> Seasonal Festive Edit 2027
+                    </div>
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-charcoal leading-tight">
+                        Timeless Elegance, <span class="text-maroon italic">Handcrafted</span> For You
+                    </h1>
+                    <p class="text-charcoal/80 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Celebrate every occasion in pure cottons, rich Banarasi silks, and flattering festive silhouettes — thoughtfully curated for your wardrobe.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2">
+                        <a href="#collections" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-maroon hover:bg-maroonDark text-cream font-semibold text-sm transition shadow-md flex items-center justify-center gap-2">
+                            Shop New Arrivals <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                        <button onclick="openWhatsAppInquiry()" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-white border border-green-600/40 text-green-700 hover:bg-green-50 font-semibold text-sm transition shadow-sm flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-lg"></i> Order on WhatsApp
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Hero Image -->
+                <div class="relative order-1 lg:order-2 flex justify-center">
+                    <div class="relative w-full max-w-md aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+                        <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=80"
+                             onerror="this.src='https://placehold.co/600x750/6B1D2A/FAF8F5?text=Vasundhara+Festive+Edit'"
+                             alt="Vasundhara Boutique Festive Collection"
+                             class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-maroon/70 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-5 left-5 right-5 bg-cream/95 backdrop-blur-sm p-4 rounded-2xl shadow-lg flex items-center justify-between border border-gold/30">
+                            <div>
+                                <p class="text-[10px] text-maroon font-bold uppercase tracking-widest">Signature Pick</p>
+                                <p class="font-serif font-bold text-charcoal text-base sm:text-lg">Royal Banarasi Silk</p>
+                            </div>
+                            <span class="text-xs font-bold text-cream bg-maroon px-3 py-1.5 rounded-full">Up to 35% OFF</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Trust Badges Strip -->
+    <section class="bg-white border-b border-sand py-7 sm:py-9">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-8">
+                <div class="flex flex-col sm:flex-row items-center text-center sm:text-left gap-3 p-2">
+                    <div class="w-11 h-11 rounded-full bg-goldLight text-maroon flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-feather-pointed text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-charcoal text-xs sm:text-sm">Pure Cotton & Silk</h3>
+                        <p class="text-[11px] text-charcoal/60">Authentic handpicked fabrics</p>
+                    </div>
+                </div>
+                <div class="flex flex-col sm:flex-row items-center text-center sm:text-left gap-3 p-2">
+                    <div class="w-11 h-11 rounded-full bg-goldLight text-maroon flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-hand-holding-dollar text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-charcoal text-xs sm:text-sm">Cash on Delivery</h3>
+                        <p class="text-[11px] text-charcoal/60">Pay easily at your doorstep</p>
+                    </div>
+                </div>
+                <div class="flex flex-col sm:flex-row items-center text-center sm:text-left gap-3 p-2">
+                    <div class="w-11 h-11 rounded-full bg-goldLight text-maroon flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-rotate-left text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-charcoal text-xs sm:text-sm">7-Day Easy Exchange</h3>
+                        <p class="text-[11px] text-charcoal/60">Hassle-free size replacement</p>
+                    </div>
+                </div>
+                <div class="flex flex-col sm:flex-row items-center text-center sm:text-left gap-3 p-2">
+                    <div class="w-11 h-11 rounded-full bg-goldLight text-maroon flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-award text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-charcoal text-xs sm:text-sm">5,000+ Happy Customers</h3>
+                        <p class="text-[11px] text-charcoal/60">Trusted boutique quality</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5 & 6. Interactive Category Filters, Sort & Product Grid -->
+    <section id="collections" class="py-12 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+            <span class="text-gold text-xs font-bold uppercase tracking-[0.2em]">Our Catalogue</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-maroon mt-1">Explore the Collection</h2>
+        </div>
+
+        <!-- Filters & Sort Toolbar -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-4 border-b border-sand">
+            <!-- Category Pills -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="category-filters">
+                <button onclick="setCategory('All')" data-cat="All" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-maroon text-cream shadow-sm">All</button>
+                <button onclick="setCategory('Sarees')" data-cat="Sarees" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-white border border-sand text-charcoal hover:border-maroon">Sarees</button>
+                <button onclick="setCategory('Kurtis')" data-cat="Kurtis" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-white border border-sand text-charcoal hover:border-maroon">Kurtis</button>
+                <button onclick="setCategory('Co-ord Sets')" data-cat="Co-ord Sets" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-white border border-sand text-charcoal hover:border-maroon">Co-ord Sets</button>
+                <button onclick="setCategory('Menswear')" data-cat="Menswear" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-white border border-sand text-charcoal hover:border-maroon">Menswear</button>
+                <button onclick="setCategory('Festive')" data-cat="Festive" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-white border border-sand text-charcoal hover:border-maroon">Festive</button>
+            </div>
+
+            <!-- Sort Dropdown -->
+            <div class="flex items-center gap-2 shrink-0">
+                <label for="sort-select" class="text-xs font-medium text-charcoal/70">Sort by:</label>
+                <select id="sort-select" onchange="handleSort(this.value)" class="px-3 py-2 rounded-xl bg-white border border-sand text-xs sm:text-sm font-medium text-charcoal focus:outline-none focus:border-maroon">
+                    <option value="featured">Featured</option>
+                    <option value="low-to-high">Price: Low to High</option>
+                    <option value="high-to-low">Price: High to Low</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-7">
+            <!-- Products injected by JavaScript -->
+        </div>
+    </section>
+
+    <!-- 8. Visit Our Store Section -->
+    <section id="store" class="bg-sand/50 border-t border-sand py-14 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-sm border border-sand overflow-hidden grid grid-cols-1 lg:grid-cols-2">
+                <div class="p-8 sm:p-10 lg:p-12 flex flex-col justify-center space-y-6">
+                    <div>
+                        <span class="text-gold text-xs font-bold uppercase tracking-[0.2em]">Experience In Person</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-maroon mt-1">Visit Our Store</h2>
+                        <p class="text-sm text-charcoal/75 mt-2">Touch our fabrics, try your fit, and explore exclusive in-store bridal & festive pieces.</p>
+                    </div>
+                    <div class="space-y-4 text-sm text-charcoal">
+                        <div class="flex items-start gap-3">
+                            <span class="w-9 h-9 rounded-full bg-goldLight text-maroon flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </span>
+                            <div>
+                                <p class="font-semibold">Store Address</p>
+                                <p id="store-address" class="text-charcoal/75 text-xs sm:text-sm mt-0.5"></p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="w-9 h-9 rounded-full bg-goldLight text-maroon flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-clock"></i>
+                            </span>
+                            <div>
+                                <p class="font-semibold">Opening Hours</p>
+                                <p id="store-hours" class="text-charcoal/75 text-xs sm:text-sm mt-0.5"></p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <span class="w-9 h-9 rounded-full bg-goldLight text-maroon flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </span>
+                            <div>
+                                <p class="font-semibold">Phone & WhatsApp</p>
+                                <p id="store-phone" class="text-charcoal/75 text-xs sm:text-sm mt-0.5"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <a id="maps-link" href="#" target="_blank" class="px-6 py-3 rounded-full bg-maroon hover:bg-maroonDark text-cream text-xs sm:text-sm font-semibold transition flex items-center gap-2 shadow-sm">
+                            <i class="fa-solid fa-map-location-dot"></i> Open in Google Maps
+                        </a>
+                        <button onclick="openWhatsAppInquiry()" class="px-6 py-3 rounded-full border border-green-600/40 text-green-700 hover:bg-green-50 text-xs sm:text-sm font-semibold transition flex items-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-base"></i> Chat With Us
+                        </button>
+                    </div>
+                </div>
+                <div class="relative min-h-[260px] lg:min-h-full bg-sand">
+                    <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=900&q=80"
+                         onerror="this.src='https://placehold.co/700x500/EFEAE0/6B1D2A?text=Vasundhara+Boutique+Store'"
+                         alt="Vasundhara Boutique Store"
+                         class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. Footer -->
+    <footer class="bg-charcoal text-cream pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-cream/15">
+                <div class="space-y-3">
+                    <h3 id="footer-shop-name" class="font-serif text-2xl font-bold text-gold">Vasundhara Boutique</h3>
+                    <p class="text-xs text-cream/70 leading-relaxed">
+                        Curated Sarees, Kurtis, Co-ord Sets, and Festive Wear crafted with love for modern Indian families.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-serif font-semibold text-base text-cream mb-3">Quick Links</h4>
+                    <ul class="space-y-2 text-xs text-cream/75">
+                        <li><a href="#home" class="hover:text-gold transition">Home</a></li>
+                        <li><a href="#collections" onclick="setCategory('Sarees')" class="hover:text-gold transition">Sarees</a></li>
+                        <li><a href="#collections" onclick="setCategory('Kurtis')" class="hover:text-gold transition">Kurtis</a></li>
+                        <li><a href="#collections" onclick="setCategory('Menswear')" class="hover:text-gold transition">Menswear</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-serif font-semibold text-base text-cream mb-3">Policies</h4>
+                    <ul class="space-y-2 text-xs text-cream/75">
+                        <li><a href="javascript:void(0)" onclick="showToast('Free shipping on orders above ₹1,499!')" class="hover:text-gold transition">Shipping Policy</a></li>
+                        <li><a href="javascript:void(0)" onclick="showToast('7-day easy size exchange available.')" class="hover:text-gold transition">Returns & Exchange</a></li>
+                        <li><a href="javascript:void(0)" onclick="showToast('Your privacy and data are 100% safe with us.')" class="hover:text-gold transition">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-serif font-semibold text-base text-cream mb-3">Connect With Us</h4>
+                    <div class="flex items-center gap-3">
+                        <a href="#" class="w-9 h-9 rounded-full bg-cream/10 hover:bg-maroon flex items-center justify-center transition" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-cream/10 hover:bg-maroon flex items-center justify-center transition" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <button onclick="openWhatsAppInquiry()" class="w-9 h-9 rounded-full bg-cream/10 hover:bg-green-600 flex items-center justify-center transition" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-6 text-center text-[11px] text-cream/50 flex flex-col sm:flex-row justify-between items-center gap-2">
+                <p>&copy; 2027 <span id="footer-copy-name">Vasundhara Boutique</span>. All rights reserved.</p>
+                <div class="flex items-center gap-4">
+                    <button onclick="openAdminLogin()" class="text-gold hover:underline font-medium flex items-center gap-1">
+                        <i class="fa-solid fa-user-shield"></i> Owner Login / Edit Store
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 7. Slide-over Shopping Bag (Cart Drawer) -->
+    <div id="cart-overlay" class="fixed inset-0 bg-charcoal/60 backdrop-blur-xs z-50 hidden transition-opacity" onclick="closeCart()"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Drawer Header -->
+        <div class="p-5 border-b border-sand flex items-center justify-between bg-white">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-bag-shopping text-maroon text-lg"></i>
+                <h3 class="font-serif font-bold text-xl text-charcoal">Your Shopping Bag</h3>
+                <span id="cart-drawer-count" class="text-xs bg-goldLight text-maroon px-2.5 py-0.5 rounded-full font-bold">0</span>
+            </div>
+            <button onclick="closeCart()" class="p-2 rounded-full hover:bg-sand text-charcoal transition" aria-label="Close">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Free Delivery Progress Bar -->
+        <div class="px-5 py-3 bg-goldLight/50 border-b border-sand">
+            <p id="free-delivery-text" class="text-xs font-medium text-maroon mb-1.5 text-center">Add ₹1,499 more for Free Delivery!</p>
+            <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-gold/30">
+                <div id="free-delivery-bar" class="h-full bg-maroon transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Cart Items -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4">
+            <!-- Injected via JS -->
+        </div>
+
+        <!-- Drawer Footer -->
+        <div class="p-5 border-t border-sand bg-white space-y-3">
+            <div class="flex justify-between items-center">
+                <span class="text-sm font-medium text-charcoal/80">Subtotal</span>
+                <span id="cart-total" class="font-serif font-bold text-2xl text-maroon">₹0</span>
+            </div>
+            <p class="text-[11px] text-charcoal/60 text-center">Next step: Enter Name, Phone & Delivery Location.</p>
+            <button onclick="openCheckoutModal()" class="w-full py-3.5 rounded-full bg-maroon hover:bg-maroonDark text-cream font-semibold text-sm transition shadow-lg flex items-center justify-center gap-2">
+                <i class="fa-solid fa-location-dot text-gold"></i> Proceed to Order
+            </button>
+        </div>
+    </aside>
+
+    <!-- Customer Checkout Modal (Mandatory Name, Phone & Location) -->
+    <div id="checkout-modal" class="fixed inset-0 bg-charcoal/70 backdrop-blur-sm z-[62] hidden flex items-center justify-center p-4">
+        <div class="bg-cream rounded-3xl w-full max-w-md shadow-2xl border border-gold/40 overflow-hidden">
+            <div class="bg-maroon text-cream px-5 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-truck-fast text-gold"></i>
+                    <h3 class="font-serif font-bold text-lg">Delivery Details</h3>
+                </div>
+                <button onclick="closeCheckoutModal()" class="p-1.5 rounded-full hover:bg-white/15 transition" aria-label="Close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form id="checkout-form" onsubmit="submitOrderWithDetails(event)" class="p-5 sm:p-6 space-y-3.5">
+                <p class="text-xs text-charcoal/70">Please fill in your details below to confirm your order:</p>
+                <div>
+                    <label class="block text-xs font-semibold text-charcoal mb-1">Full Name *</label>
+                    <input type="text" id="cust-name" required placeholder="e.g., Rahul Kumar" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sand text-sm focus:outline-none focus:ring-2 focus:ring-maroon/30">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-charcoal mb-1">Contact / WhatsApp Number *</label>
+                    <input type="tel" id="cust-phone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sand text-sm focus:outline-none focus:ring-2 focus:ring-maroon/30">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-charcoal mb-1">Full Delivery Address / Location *</label>
+                    <textarea id="cust-address" required rows="2" placeholder="House No., Street, Landmark, Area..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sand text-sm focus:outline-none focus:ring-2 focus:ring-maroon/30"></textarea>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-charcoal mb-1">City *</label>
+                        <input type="text" id="cust-city" required placeholder="e.g., Patna" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sand text-sm focus:outline-none focus:ring-2 focus:ring-maroon/30">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-charcoal mb-1">Pincode *</label>
+                        <input type="text" id="cust-pincode" required pattern="[0-9]{6}" maxlength="6" placeholder="e.g., 800001" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sand text-sm focus:outline-none focus:ring-2 focus:ring-maroon/30">
+                    </div>
+                </div>
+                <div class="pt-1 flex justify-between items-center text-sm font-bold border-t border-sand">
+                    <span class="text-charcoal/80">Total Payable:</span>
+                    <span id="checkout-total" class="text-maroon font-serif text-xl">₹0</span>
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-full bg-green-600 hover:bg-green-700 text-white font-semibold text-sm transition shadow-lg flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Confirm & Send Order on WhatsApp
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] hidden bg-charcoal text-cream px-5 py-3 rounded-full shadow-2xl text-xs sm:text-sm font-medium flex items-center gap-2.5 border border-gold/40">
+        <i class="fa-solid fa-check-circle text-gold"></i>
+        <span id="toast-message">Added to bag!</span>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- OWNER ADMIN PANEL: PIN LOGIN MODAL                           -->
+    <!-- ============================================================ -->
+    <div id="admin-login-modal" class="fixed inset-0 bg-charcoal/70 backdrop-blur-sm z-[60] hidden flex items-center justify-center p-4">
+        <div class="bg-cream rounded-3xl max-w-sm w-full p-6 sm:p-7 shadow-2xl border border-gold/40 relative">
+            <button onclick="closeAdminLogin()" class="absolute top-4 right-4 p-2 rounded-full hover:bg-sand text-charcoal/70">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center mb-5">
+                <div class="w-12 h-12 rounded-full bg-maroon text-gold flex items-center justify-center mx-auto mb-3 shadow-sm">
+                    <i class="fa-solid fa-user-shield text-xl"></i>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-maroon">Owner Admin Login</h3>
+                <p class="text-xs text-charcoal/70 mt-1">Manage products, size-wise prices, stock & shop details.</p>
+                <p class="inline-block mt-2 px-3 py-1 rounded-full bg-goldLight text-maroon text-[11px] font-bold">
+                    Demo PIN: 1234
+                </p>
+            </div>
+            <form onsubmit="verifyAdminPin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-charcoal mb-1.5">Enter 4-Digit Owner PIN</label>
+                    <input type="password" id="admin-pin-input" maxlength="6" placeholder="••••" class="w-full text-center tracking-[0.5em] text-lg font-bold px-4 py-3 rounded-xl bg-white border border-gold/50 focus:outline-none focus:ring-2 focus:ring-maroon/30">
+                    <p id="admin-pin-error" class="hidden text-xs text-red-600 mt-1.5 text-center font-medium">Incorrect PIN. Please use 1234.</p>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-full bg-maroon hover:bg-maroonDark text-cream font-semibold text-sm transition shadow-md">
+                    Unlock Admin Panel
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- OWNER ADMIN PANEL: MAIN DASHBOARD MODAL                      -->
+    <!-- ============================================================ -->
+    <div id="admin-panel-modal" class="fixed inset-0 bg-charcoal/75 backdrop-blur-sm z-[65] hidden flex items-center justify-center p-2 sm:p-4">
+        <div class="bg-cream rounded-3xl w-full max-w-5xl max-h-[92vh] flex flex-col shadow-2xl border border-gold/40 overflow-hidden">
+            <!-- Header -->
+            <div class="bg-maroon text-cream px-5 sm:px-6 py-4 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-gold/20 border border-gold/40 text-gold flex items-center justify-center">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-lg sm:text-xl font-bold leading-tight">Owner Admin Panel</h3>
+                        <p class="text-[11px] text-cream/75">Changes save automatically & reflect live on your website</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="resetToDefaults()" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-medium transition">
+                        <i class="fa-solid fa-rotate-left"></i> Reset Defaults
+                    </button>
+                    <button onclick="closeAdminPanel()" class="p-2 rounded-full bg-white/10 hover:bg-white/20 text-cream transition" aria-label="Close Admin Panel">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="bg-white border-b border-sand px-5 sm:px-6 flex items-center justify-between shrink-0">
+                <div class="flex gap-2 sm:gap-6">
+                    <button id="tab-btn-products" onclick="switchAdminTab('products')" class="py-3.5 px-2 text-xs sm:text-sm font-bold border-b-2 border-maroon text-maroon transition">
+                        <i class="fa-solid fa-shirt mr-1.5"></i> Products & Prices
+                    </button>
+                    <button id="tab-btn-settings" onclick="switchAdminTab('settings')" class="py-3.5 px-2 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-charcoal/60 hover:text-maroon transition">
+                        <i class="fa-solid fa-store mr-1.5"></i> Shop Settings
+                    </button>
+                </div>
+                <button onclick="resetToDefaults()" class="sm:hidden text-[11px] font-semibold text-maroon underline">Reset</button>
+            </div>
+
+            <!-- Body -->
+            <div class="flex-1 overflow-y-auto p-4 sm:p-6">
+                <!-- TAB 1: Products & Prices -->
+                <div id="admin-tab-products" class="space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h4 class="font-serif font-bold text-xl text-charcoal">All Products (<span id="admin-product-count">0</span>)</h4>
+                            <p class="text-xs text-charcoal/60">Click Edit to change photos, description, or individual S / M / L / XL / XXL prices & stock.</p>
+                        </div>
+                        <button onclick="openProductEditor()" class="px-5 py-2.5 rounded-full bg-maroon hover:bg-maroonDark text-cream text-xs sm:text-sm font-semibold shadow-sm flex items-center justify-center gap-2 shrink-0">
+                            <i class="fa-solid fa-plus"></i> Add New Product
+                        </button>
+                    </div>
+
+                    <!-- Product Editor Form (Hidden until Add/Edit clicked) -->
+                    <div id="product-editor-card" class="hidden bg-white rounded-2xl border-2 border-gold/50 p-4 sm:p-6 shadow-md space-y-4">
+                        <div class="flex items-center justify-between border-b border-sand pb-3">
+                            <h5 id="editor-title" class="font-serif font-bold text-lg text-maroon">Add New Product</h5>
+                            <button onclick="closeProductEditor()" class="text-xs font-semibold text-charcoal/60 hover:text-maroon">Cancel</button>
+                        </div>
+
+                        <form id="product-editor-form" onsubmit="saveProductForm(event)" class="space-y-4">
+                            <input type="hidden" id="edit-prod-id">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-charcoal mb-1">Product Name *</label>
+                                    <input type="text" id="edit-prod-name" required placeholder="e.g., Royal Banarasi Saree" class="w-full px-3.5 py-2 rounded-xl border border-sand bg-cream/40 text-sm focus:outline-none focus:border-maroon">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-charcoal mb-1">Category *</label>
+                                    <select id="edit-prod-category" class="w-full px-3.5 py-2 rounded-xl border border-sand bg-cream/40 text-sm focus:outline-none focus:border-maroon">
+                                        <option value="Sarees">Sarees</option>
+                                        <option value="Kurtis">Kurtis</option>
+                                        <option value="Co-ord Sets">Co-ord Sets</option>
+                                        <option value="Menswear">Menswear</option>
+                                        <option value="Festive">Festive</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-charcoal mb-1">Badge Label</label>
+                                    <input type="text" id="edit-prod-badge" placeholder="e.g., Bestseller, New" class="w-full px-3.5 py-2 rounded-xl border border-sand bg-cream/40 text-sm focus:outline-none focus:border-maroon">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-charcoal mb-1">Description</label>
+                                <textarea id="edit-prod-desc" rows="2" placeholder="Fabric details, occasion, wash care..." class="w-full px-3.5 py-2 rounded-xl border border-sand bg-cream/40 text-sm focus:outline-none focus:border-maroon"></textarea>
+                            </div>
+
+                            <!-- Image Upload or URL -->
+                            <div class="grid grid-cols-1 md:grid-cols-[120px_1fr] gap-4 items-center bg-cream/60 p-3.5 rounded-2xl border border-sand">
+                                <div class="w-24 h-28 mx-auto rounded-xl overflow-hidden bg-sand border border-gold/30">
+                                    <img id="edit-prod-preview" src="https://placehold.co/400x500/EFEAE0/6B1D2A?text=Preview" class="w-full h-full object-cover" alt="Preview">
+                                </div>
+                                <div class="space-y-2.5">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-charcoal mb-1">Upload Photo from Device (Phone / PC)</label>
+                                        <input type="file" id="edit-prod-file" accept="image/*" onchange="handleImageUpload(event)" class="block w-full text-xs text-charcoal/70 file:mr-3 file:py-1.5 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-maroon file:text-cream hover:file:bg-maroonDark cursor-pointer">
+                                    </div>
+                                    <div class="text-[11px] text-charcoal/50 font-semibold">— OR Paste Image URL —</div>
+                                    <input type="text" id="edit-prod-image" oninput="document.getElementById('edit-prod-preview').src = this.value || 'https://placehold.co/400x500/EFEAE0/6B1D2A?text=Preview'" placeholder="https://example.com/photo.jpg" class="w-full px-3.5 py-2 rounded-xl border border-sand bg-white text-xs focus:outline-none focus:border-maroon">
+                                </div>
+                            </div>
+
+                            <!-- Size-wise Pricing & Stock Matrix -->
+                            <div>
+                                <div class="flex items-center justify-between mb-2">
+                                    <label class="block text-xs font-bold text-maroon uppercase tracking-wider">Size-Wise Pricing & Stock (S, M, L, XL, XXL)</label>
+                                    <span class="text-[11px] text-charcoal/60">Uncheck a size to hide it, or mark Out of Stock.</span>
+                                </div>
+                                <div class="overflow-x-auto border border-sand rounded-2xl">
+                                    <table class="w-full text-left text-xs">
+                                        <thead class="bg-sand/60 text-charcoal font-semibold">
+                                            <tr>
+                                                <th class="px-3 py-2">Size</th>
+                                                <th class="px-3 py-2">Enable</th>
+                                                <th class="px-3 py-2">Price (₹)</th>
+                                                <th class="px-3 py-2">MRP (₹)</th>
+                                                <th class="px-3 py-2">Stock Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="size-matrix-body" class="divide-y divide-sand bg-white">
+                                            <!-- Injected via JS -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="flex justify-end gap-3 pt-2">
+                                <button type="button" onclick="closeProductEditor()" class="px-5 py-2.5 rounded-full border border-sand text-xs sm:text-sm font-semibold text-charcoal hover:bg-sand">Cancel</button>
+                                <button type="submit" class="px-6 py-2.5 rounded-full bg-maroon hover:bg-maroonDark text-cream text-xs sm:text-sm font-semibold shadow-md">
+                                    <i class="fa-solid fa-check mr-1"></i> Save Product
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Products List -->
+                    <div id="admin-products-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+
+                <!-- TAB 2: Shop Settings -->
+                <div id="admin-tab-settings" class="hidden max-w-2xl mx-auto">
+                    <form onsubmit="saveShopSettings(event)" class="bg-white rounded-2xl border border-sand p-5 sm:p-6 shadow-sm space-y-4">
+                        <h4 class="font-serif font-bold text-xl text-maroon border-b border-sand pb-3">Shop Settings</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-charcoal mb-1">Shop Name</label>
+                                <input type="text" id="set-shop-name" required class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-cream/40 text-sm focus:outline-none focus:border-maroon">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-charcoal mb-1">Tagline</label>
+                                <input type="text" id="set-shop-tagline" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-cream/40 text-sm focus:outline-none focus:border-maroon">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-charcoal mb-1">WhatsApp Number (with 91)</label>
+                                <input type="text" id="set-whatsapp" placeholder="919876543210" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-cream/40 text-sm focus:outline-none focus:border-maroon">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-charcoal mb-1">Display Phone Number</label>
+                                <input type="text" id="set-phone-display" placeholder="+91 98765 43210" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-cream/40 text-sm focus:outline-none focus:border-maroon">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-charcoal mb-1">Top Announcement Bar Text</label>
+                            <input type="text" id="set-announcement" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-cream/40 text-sm focus:outline-none focus:border-maroon">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-charcoal mb-1">Free Delivery Minimum Amount (₹)</label>
+                            <input type="number" id="set-free-delivery" min="0" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-cream/40 text-sm focus:outline-none focus:border-maroon">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-charcoal mb-1">Store Address</label>
+                            <textarea id="set-address" rows="2" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-cream/40 text-sm focus:outline-none focus:border-maroon"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-charcoal mb-1">Opening Hours</label>
+                            <input type="text" id="set-hours" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-cream/40 text-sm focus:outline-none focus:border-maroon">
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-goldLight/40 border border-gold/40">
+                            <label class="block text-xs font-bold text-maroon mb-1">
+                                <i class="fa-solid fa-key mr-1"></i> Change Owner Login PIN (Admin Only)
+                            </label>
+                            <input type="password" id="set-new-pin" minlength="4" maxlength="6" placeholder="Leave blank to keep current PIN (default: 1234)" class="w-full px-3.5 py-2 rounded-xl border border-sand bg-white text-sm focus:outline-none focus:border-maroon">
+                            <p class="text-[11px] text-charcoal/60 mt-1">Only share this PIN with the shop owner.</p>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-charcoal mb-2">Website Color Theme (5 Types)</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5" id="theme-picker-grid">
+                                <button type="button" onclick="selectTheme('maroon')" data-theme-btn="maroon" class="theme-opt flex items-center gap-2.5 p-2.5 rounded-xl border-2 border-sand bg-white hover:border-maroon transition text-left">
+                                    <span class="w-6 h-6 rounded-full shrink-0 border border-black/10" style="background: linear-gradient(135deg, #6B1D2A 55%, #C59B43 55%);"></span>
+                                    <span class="text-xs font-semibold text-charcoal">Classic Maroon</span>
+                                </button>
+                                <button type="button" onclick="selectTheme('emerald')" data-theme-btn="emerald" class="theme-opt flex items-center gap-2.5 p-2.5 rounded-xl border-2 border-sand bg-white hover:border-maroon transition text-left">
+                                    <span class="w-6 h-6 rounded-full shrink-0 border border-black/10" style="background: linear-gradient(135deg, #0F4C3A 55%, #D4AF37 55%);"></span>
+                                    <span class="text-xs font-semibold text-charcoal">Royal Emerald</span>
+                                </button>
+                                <button type="button" onclick="selectTheme('royal-blue')" data-theme-btn="royal-blue" class="theme-opt flex items-center gap-2.5 p-2.5 rounded-xl border-2 border-sand bg-white hover:border-maroon transition text-left">
+                                    <span class="w-6 h-6 rounded-full shrink-0 border border-black/10" style="background: linear-gradient(135deg, #1E3A8A 55%, #D97706 55%);"></span>
+                                    <span class="text-xs font-semibold text-charcoal">Royal Indigo</span>
+                                </button>
+                                <button type="button" onclick="selectTheme('rose')" data-theme-btn="rose" class="theme-opt flex items-center gap-2.5 p-2.5 rounded-xl border-2 border-sand bg-white hover:border-maroon transition text-left">
+                                    <span class="w-6 h-6 rounded-full shrink-0 border border-black/10" style="background: linear-gradient(135deg, #9D174D 55%, #D4A373 55%);"></span>
+                                    <span class="text-xs font-semibold text-charcoal">Pastel Rose</span>
+                                </button>
+                                <button type="button" onclick="selectTheme('minimal')" data-theme-btn="minimal" class="theme-opt flex items-center gap-2.5 p-2.5 rounded-xl border-2 border-sand bg-white hover:border-maroon transition text-left">
+                                    <span class="w-6 h-6 rounded-full shrink-0 border border-black/10" style="background: linear-gradient(135deg, #18181B 55%, #A1A1AA 55%);"></span>
+                                    <span class="text-xs font-semibold text-charcoal">Modern Minimal</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="pt-2 flex justify-end">
+                            <button type="submit" class="px-7 py-3 rounded-full bg-maroon hover:bg-maroonDark text-cream text-sm font-semibold shadow-md transition">
+                                <i class="fa-solid fa-floppy-disk mr-1.5"></i> Save Shop Settings
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // DEFAULT STORE DATA (Saved in localStorage for easy editing)
+        // ============================================================
+        const STORAGE_KEY = "vasundhara_boutique_data_v2";
+        const ALL_SIZES = ["S", "M", "L", "XL", "XXL", "Free Size"];
+        const ADMIN_PIN = "1234";
+
+        const DEFAULT_SHOP_CONFIG = {
+            name: "Vasundhara Boutique",
+            tagline: "Saree, Kurti & Festive Wear",
+            theme: "maroon",
+            adminPin: "1234",
+            announcement: "Free Delivery above ₹1,499 | Easy 7-Day Exchange",
+            whatsappNumber: "919876543210",
+            phoneDisplay: "+91 98765 43210",
+            address: "Shop 14, Ground Floor, Boring Road Crossing, Patna, Bihar - 800001",
+            hours: "Open Daily: 10:30 AM – 9:00 PM",
+            mapsUrl: "https://maps.google.com/?q=Boring+Road+Patna",
+            freeDeliveryThreshold: 1499,
+            currency: "₹",
+            products: [
+                {
+                    id: 1,
+                    name: "Royal Banarasi Silk Saree",
+                    category: "Sarees",
+                    description: "Handwoven zari border Banarasi silk saree with matching unstitched blouse piece.",
+                    badge: "Bestseller",
+                    image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80",
+                    fallback: "https://placehold.co/400x500/6B1D2A/FAF8F5?text=Banarasi+Saree",
+                    sizeVariants: {
+                        "Free Size": { price: 2499, mrp: 3699, inStock: true }
+                    }
+                },
+                {
+                    id: 2,
+                    name: "Jaipuri Block Print Cotton Kurti",
+                    category: "Kurtis",
+                    description: "Breathable 100% pure cotton straight kurti with authentic Sanganeri block print.",
+                    badge: "Daily Wear",
+                    image: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=600&q=80",
+                    fallback: "https://placehold.co/400x500/FAF8F5/6B1D2A?text=Cotton+Kurti",
+                    sizeVariants: {
+                        "S": { price: 799, mrp: 1199, inStock: true },
+                        "M": { price: 849, mrp: 1249, inStock: true },
+                        "L": { price: 899, mrp: 1299, inStock: true },
+                        "XL": { price: 949, mrp: 1399, inStock: true },
+                        "XXL": { price: 999, mrp: 1499, inStock: false }
+                    }
+                },
+                {
+                    id: 3,
+                    name: "Chanderi Festive Anarkali Set",
+                    category: "Festive",
+                    description: "Graceful Chanderi silk blend Anarkali paired with dupatta for weddings & festivals.",
+                    badge: "Festive Edit",
+                    image: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=600&q=80",
+                    fallback: "https://placehold.co/400x500/6B1D2A/C59B43?text=Anarkali+Set",
+                    sizeVariants: {
+                        "S": { price: 1799, mrp: 2599, inStock: true },
+                        "M": { price: 1899, mrp: 2799, inStock: true },
+                        "L": { price: 1999, mrp: 2899, inStock: true },
+                        "XL": { price: 2099, mrp: 2999, inStock: true }
+                    }
+                },
+                {
+                    id: 4,
+                    name: "Ivory Linen Co-ord Set",
+                    category: "Co-ord Sets",
+                    description: "Relaxed modern two-piece linen co-ord set ideal for brunches and travel.",
+                    badge: "Trending",
+                    image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=80",
+                    fallback: "https://placehold.co/400x500/EFEAE0/231F20?text=Co-ord+Set",
+                    sizeVariants: {
+                        "S": { price: 1299, mrp: 1899, inStock: true },
+                        "M": { price: 1399, mrp: 1999, inStock: true },
+                        "L": { price: 1399, mrp: 1999, inStock: true },
+                        "XL": { price: 1499, mrp: 2099, inStock: true }
+                    }
+                },
+                {
+                    id: 5,
+                    name: "Men's Embroidered Kurta",
+                    category: "Menswear",
+                    description: "Classic Lucknowi Chikankari style festive kurta crafted in soft cotton silk.",
+                    badge: "Wedding Pick",
+                    image: "https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?auto=format&fit=crop&w=600&q=80",
+                    fallback: "https://placehold.co/400x500/231F20/C59B43?text=Mens+Kurta",
+                    sizeVariants: {
+                        "M": { price: 1399, mrp: 2099, inStock: true },
+                        "L": { price: 1499, mrp: 2199, inStock: true },
+                        "XL": { price: 1599, mrp: 2299, inStock: true },
+                        "XXL": { price: 1699, mrp: 2399, inStock: true }
+                    }
+                },
+                {
+                    id: 6,
+                    name: "Organza Floral Saree",
+                    category: "Sarees",
+                    description: "Lightweight pastel organza saree with delicate hand-painted floral motifs.",
+                    badge: "New Arrival",
+                    image: "https://images.unsplash.com/photo-1610189012906-4c0aa9b9781e?auto=format&fit=crop&w=600&q=80",
+                    fallback: "https://placehold.co/400x500/F3EAD5/6B1D2A?text=Organza+Saree",
+                    sizeVariants: {
+                        "Free Size": { price: 1799, mrp: 2599, inStock: true }
+                    }
+                },
+                {
+                    id: 7,
+                    name: "Mustard Silk Blend Kurta Set",
+                    category: "Festive",
+                    description: "Bright mustard kurta set with gota patti detailing for haldi and daytime functions.",
+                    badge: "Hot",
+                    image: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=600&q=80",
+                    fallback: "https://placehold.co/400x500/C59B43/FAF8F5?text=Silk+Kurta+Set",
+                    sizeVariants: {
+                        "S": { price: 1549, mrp: 2299, inStock: true },
+                        "M": { price: 1649, mrp: 2399, inStock: true },
+                        "L": { price: 1649, mrp: 2399, inStock: false },
+                        "XL": { price: 1749, mrp: 2499, inStock: true }
+                    }
+                },
+                {
+                    id: 8,
+                    name: "Pure Cotton Men's Casual Shirt",
+                    category: "Menswear",
+                    description: "Tailored fit breathable cotton shirt suitable for office and casual outings.",
+                    badge: "Classic",
+                    image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80",
+                    fallback: "https://placehold.co/400x500/EFEAE0/6B1D2A?text=Mens+Shirt",
+                    sizeVariants: {
+                        "M": { price: 899, mrp: 1299, inStock: true },
+                        "L": { price: 949, mrp: 1399, inStock: true },
+                        "XL": { price: 999, mrp: 1499, inStock: true },
+                        "XXL": { price: 1099, mrp: 1599, inStock: true }
+                    }
+                }
+            ]
+        };
+
+        function loadShopConfig() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) return JSON.parse(saved);
+            } catch (e) {}
+            return JSON.parse(JSON.stringify(DEFAULT_SHOP_CONFIG));
+        }
+
+        function persistShopConfig() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(SHOP_CONFIG));
+            } catch (e) {
+                showToast("Warning: Image too large for browser storage. Try a smaller image or URL.");
+            }
+        }
+
+        let SHOP_CONFIG = loadShopConfig();
+
+        // App State
+        let currentCategory = 'All';
+        let currentSort = 'featured';
+        let searchQuery = '';
+        let selectedSizes = {}; // { productId: "M" }
+        let cart = [];
+
+        function formatPrice(val) {
+            return (SHOP_CONFIG.currency || "₹") + Number(val || 0).toLocaleString('en-IN');
+        }
+
+        function getSizeKeys(product) {
+            return Object.keys(product.sizeVariants || {});
+        }
+
+        function getDefaultSize(product) {
+            const keys = getSizeKeys(product);
+            const inStockKey = keys.find(k => product.sizeVariants[k].inStock);
+            return inStockKey || keys[0] || "Free Size";
+        }
+
+        function getMinPrice(product) {
+            const vals = Object.values(product.sizeVariants || {}).map(v => Number(v.price));
+            return vals.length ? Math.min(...vals) : 0;
+        }
+
+        // Hydrate Store Info from SHOP_CONFIG
+        function applyTheme(themeName) {
+            const theme = themeName || 'maroon';
+            document.documentElement.setAttribute('data-theme', theme);
+            document.querySelectorAll('.theme-opt').forEach(btn => {
+                if (btn.dataset.themeBtn === theme) {
+                    btn.classList.add('border-maroon', 'bg-goldLight/40');
+                    btn.classList.remove('border-sand', 'bg-white');
+                } else {
+                    btn.classList.remove('border-maroon', 'bg-goldLight/40');
+                    btn.classList.add('border-sand', 'bg-white');
+                }
+            });
+        }
+
+        function selectTheme(themeName) {
+            SHOP_CONFIG.theme = themeName;
+            applyTheme(themeName);
+            persistShopConfig();
+            showToast('Theme changed live!');
+        }
+        window.selectTheme = selectTheme;
+
+        function hydrateShopInfo() {
+            applyTheme(SHOP_CONFIG.theme || 'maroon');
+            document.title = `${SHOP_CONFIG.name} - ${SHOP_CONFIG.tagline}`;
+            const initialEl = document.getElementById('nav-shop-initial');
+            if (initialEl && SHOP_CONFIG.name) {
+                initialEl.innerText = SHOP_CONFIG.name.trim().charAt(0).toUpperCase();
+            }
+            document.getElementById('nav-shop-name').innerText = SHOP_CONFIG.name;
+            document.getElementById('nav-shop-tagline').innerText = SHOP_CONFIG.tagline;
+            document.getElementById('announcement-bar').innerHTML = `<i class="fa-solid fa-sparkles text-gold mr-1.5"></i> ${SHOP_CONFIG.announcement}`;
+            document.getElementById('footer-shop-name').innerText = SHOP_CONFIG.name;
+            document.getElementById('footer-copy-name').innerText = SHOP_CONFIG.name;
+            document.getElementById('store-address').innerText = SHOP_CONFIG.address;
+            document.getElementById('store-hours').innerText = SHOP_CONFIG.hours;
+            document.getElementById('store-phone').innerText = SHOP_CONFIG.phoneDisplay;
+            document.getElementById('maps-link').href = SHOP_CONFIG.mapsUrl;
+
+            SHOP_CONFIG.products.forEach(p => {
+                if (!selectedSizes[p.id] || !p.sizeVariants[selectedSizes[p.id]]) {
+                    selectedSizes[p.id] = getDefaultSize(p);
+                }
+            });
+        }
+
+        // Render Product Grid with Size-Wise Dynamic Pricing
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            let list = [...SHOP_CONFIG.products];
+
+            if (currentCategory !== 'All') {
+                list = list.filter(p => p.category === currentCategory);
+            }
+
+            if (searchQuery.trim() !== '') {
+                const q = searchQuery.toLowerCase();
+                list = list.filter(p => p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || (p.description || "").toLowerCase().includes(q));
+            }
+
+            if (currentSort === 'low-to-high') {
+                list.sort((a, b) => getMinPrice(a) - getMinPrice(b));
+            } else if (currentSort === 'high-to-low') {
+                list.sort((a, b) => getMinPrice(b) - getMinPrice(a));
+            }
+
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-charcoal/60">No outfits found matching your search.</div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map(p => {
+                const sizes = getSizeKeys(p);
+                const activeSize = selectedSizes[p.id] || getDefaultSize(p);
+                const variant = p.sizeVariants[activeSize] || { price: 0, mrp: 0, inStock: false };
+                const discount = variant.mrp > variant.price ? Math.round(((variant.mrp - variant.price) / variant.mrp) * 100) : 0;
+                const allOutOfStock = sizes.every(s => !p.sizeVariants[s].inStock);
+
+                return `
+                    <article class="product-card bg-white rounded-3xl overflow-hidden border border-sand shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+                        <div class="relative aspect-[4/5] overflow-hidden bg-sand/40">
+                            <img src="${p.image}" onerror="this.src='${p.fallback || 'https://placehold.co/400x500/EFEAE0/6B1D2A?text=Boutique'}'" alt="${p.name}" class="product-img w-full h-full object-cover transition-transform duration-500 ${allOutOfStock ? 'grayscale opacity-60' : ''}">
+                            ${allOutOfStock ? `<div class="absolute inset-0 bg-black/40 flex items-center justify-center"><span class="bg-red-600 text-white text-xs font-bold uppercase tracking-wider px-4 py-1.5 rounded-full shadow-lg">Out of Stock</span></div>` : ''}
+                            ${!allOutOfStock && discount > 0 ? `<span class="absolute top-3 left-3 bg-maroon text-cream text-[10px] font-bold px-2.5 py-1 rounded-full shadow-sm">${discount}% OFF</span>` : ''}
+                            ${p.badge ? `<span class="absolute top-3 right-3 bg-white/90 text-charcoal text-[10px] font-semibold px-2.5 py-1 rounded-full shadow-sm">${p.badge}</span>` : ''}
+                        </div>
+                        <div class="p-4 flex-1 flex flex-col">
+                            <p class="text-[10px] uppercase tracking-wider text-gold font-bold">${p.category}</p>
+                            <h3 class="font-serif font-semibold text-charcoal text-base mt-0.5 leading-snug line-clamp-1">${p.name}</h3>
+                            ${p.description ? `<p class="text-[11px] text-charcoal/60 mt-1 line-clamp-2">${p.description}</p>` : ''}
+
+                            <!-- Dynamic Size-Wise Price -->
+                            <div class="flex items-baseline gap-2 mt-2">
+                                <span class="text-maroon font-bold text-lg">${formatPrice(variant.price)}</span>
+                                ${variant.mrp > variant.price ? `<span class="text-charcoal/40 text-xs line-through">${formatPrice(variant.mrp)}</span>` : ''}
+                                ${!variant.inStock ? `<span class="text-[10px] font-bold text-red-600 ml-auto">Out of Stock</span>` : ''}
+                            </div>
+
+                            <!-- Size Selector Pills -->
+                            <div class="mt-3 mb-4">
+                                <p class="text-[10px] text-charcoal/60 font-medium mb-1.5">Select Size (price updates):</p>
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${sizes.map(size => {
+                                        const v = p.sizeVariants[size];
+                                        const isOut = !v.inStock;
+                                        return `
+                                            <button onclick="selectSize(${p.id}, '${size}')" ${isOut ? 'disabled' : ''} class="size-pill ${activeSize === size ? 'active' : ''} ${isOut ? 'out-of-stock' : ''} px-2.5 py-1 rounded-lg border border-sand text-[11px] font-semibold text-charcoal hover:border-maroon transition" title="${isOut ? 'Out of Stock' : formatPrice(v.price)}">
+                                                ${size}
+                                            </button>
+                                        `;
+                                    }).join('')}
+                                </div>
+                            </div>
+
+                            <button onclick="addToCart(${p.id})" ${!variant.inStock ? 'disabled' : ''} class="mt-auto w-full py-2.5 rounded-xl ${variant.inStock ? 'bg-maroon hover:bg-maroonDark text-cream' : 'bg-sand text-charcoal/40 cursor-not-allowed'} text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 shadow-sm">
+                                <i class="fa-solid fa-bag-shopping text-xs"></i> ${variant.inStock ? `Add to Bag — ${formatPrice(variant.price)}` : 'Currently Out of Stock'}
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+        // Cart Logic (Uses Size-Specific Price)
+        function addToCart(productId) {
+            const product = SHOP_CONFIG.products.find(p => p.id === productId);
+            if (!product) return;
+            const size = selectedSizes[productId] || getDefaultSize(product);
+            const variant = product.sizeVariants[size];
+            if (!variant || !variant.inStock) {
+                showToast('This size is currently out of stock.');
+                return;
+            }
+            const existing = cart.find(i => i.id === productId && i.size === size);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ id: product.id, name: product.name, price: variant.price, image: product.image, fallback: product.fallback, size, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`${product.name} (${size} - ${formatPrice(variant.price)}) added!`);
+        }
+
+        function setCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-maroon text-cream shadow-sm';
+                } else {
+                    btn.className = 'cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition bg-white border border-sand text-charcoal hover:border-maroon';
+                }
+            });
+            renderProducts();
+        }
+        window.setCategory = setCategory;
+
+        function selectSize(productId, size) {
+            selectedSizes[productId] = size;
+            renderProducts();
+        }
+        window.selectSize = selectSize;
+
+        function handleSort(val) {
+            currentSort = val;
+            renderProducts();
+        }
+
+        function toggleSearch() {
+            const box = document.getElementById('search-bar-container');
+            box.classList.toggle('hidden');
+            if (!box.classList.contains('hidden')) {
+                document.getElementById('search-input').focus();
+            }
+        }
+
+        function handleSearch(val) {
+            searchQuery = val;
+            document.getElementById('clear-search-btn').classList.toggle('hidden', val.length === 0);
+            renderProducts();
+        }
+
+        function clearSearch() {
+            searchQuery = '';
+            document.getElementById('search-input').value = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+            renderProducts();
+        }
+
+        function changeQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((s, i) => s + i.qty, 0);
+            const subtotal = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+
+            document.getElementById('cart-badge').innerText = totalItems;
+            document.getElementById('cart-drawer-count').innerText = totalItems;
+            document.getElementById('cart-total').innerText = formatPrice(subtotal);
+
+            // Free Delivery Progress Bar
+            const threshold = SHOP_CONFIG.freeDeliveryThreshold;
+            const pct = Math.min(100, Math.round((subtotal / threshold) * 100));
+            document.getElementById('free-delivery-bar').style.width = pct + '%';
+            const deliveryText = document.getElementById('free-delivery-text');
+            if (subtotal >= threshold) {
+                deliveryText.innerHTML = `<i class="fa-solid fa-circle-check text-green-600 mr-1"></i> Yay! You unlocked <strong>Free Delivery</strong>!`;
+            } else {
+                deliveryText.innerHTML = `Add <strong>${formatPrice(threshold - subtotal)}</strong> more for Free Delivery!`;
+            }
+
+            const container = document.getElementById('cart-items-container');
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 text-charcoal/50">
+                        <i class="fa-solid fa-bag-shopping text-5xl mb-3 opacity-25 text-maroon"></i>
+                        <p class="font-serif font-semibold text-charcoal/80">Your shopping bag is empty</p>
+                        <p class="text-xs mt-1">Explore our Sarees, Kurtis & Festive Wear.</p>
+                        <button onclick="closeCart()" class="mt-5 px-6 py-2.5 rounded-full bg-maroon text-cream text-xs font-semibold">Start Shopping</button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cart.map((item, idx) => `
+                <div class="flex gap-3 p-3 rounded-2xl bg-white border border-sand shadow-xs">
+                    <img src="${item.image}" onerror="this.src='${item.fallback}'" alt="${item.name}" class="w-18 h-22 w-20 h-24 object-cover rounded-xl shrink-0">
+                    <div class="flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start gap-2">
+                                <h4 class="font-serif font-semibold text-sm text-charcoal leading-tight">${item.name}</h4>
+                                <button onclick="removeFromCart(${idx})" class="text-charcoal/40 hover:text-red-600 text-xs" aria-label="Remove"><i class="fa-solid fa-trash"></i></button>
+                            </div>
+                            <p class="text-[11px] text-charcoal/60 mt-0.5">Size: <span class="font-semibold text-charcoal">${item.size}</span></p>
+                        </div>
+                        <div class="flex items-center justify-between mt-2">
+                            <div class="flex items-center bg-cream rounded-full border border-sand">
+                                <button onclick="changeQty(${idx}, -1)" class="w-7 h-7 flex items-center justify-center text-maroon font-bold">-</button>
+                                <span class="px-2 text-xs font-semibold">${item.qty}</span>
+                                <button onclick="changeQty(${idx}, 1)" class="w-7 h-7 flex items-center justify-center text-maroon font-bold">+</button>
+                            </div>
+                            <span class="text-sm font-bold text-maroon">${formatPrice(item.price * item.qty)}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openCart() {
+            document.getElementById('cart-overlay').classList.remove('hidden');
+            document.getElementById('cart-drawer').classList.remove('translate-x-full');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCart() {
+            document.getElementById('cart-overlay').classList.add('hidden');
+            document.getElementById('cart-drawer').classList.add('translate-x-full');
+            document.body.style.overflow = '';
+        }
+
+        function openWhatsAppInquiry() {
+            const msg = `Namaste ${SHOP_CONFIG.name}!%0AMujhe aapke latest collection ke baare mein jaankari chahiye.`;
+            window.open(`https://wa.me/${SHOP_CONFIG.whatsappNumber}?text=${msg}`, '_blank');
+        }
+
+        function orderCartOnWhatsApp() {
+            openCheckoutModal();
+        }
+
+        function openCheckoutModal() {
+            if (cart.length === 0) {
+                showToast('Please add items to your bag first!');
+                return;
+            }
+            const total = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+            document.getElementById('checkout-total').innerText = formatPrice(total);
+            document.getElementById('checkout-modal').classList.remove('hidden');
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkout-modal').classList.add('hidden');
+        }
+
+        function submitOrderWithDetails(e) {
+            e.preventDefault();
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
+            const city = document.getElementById('cust-city').value.trim();
+            const pincode = document.getElementById('cust-pincode').value.trim();
+
+            const total = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+            let msg = `Namaste ${SHOP_CONFIG.name}!%0ANew Online Order:%0A%0A`;
+            cart.forEach((item, i) => {
+                msg += `${i + 1}. ${item.name} (Size: ${item.size}) x${item.qty} = ${formatPrice(item.price * item.qty)}%0A`;
+            });
+            msg += `%0A*Total: ${formatPrice(total)}*`;
+            if (total >= SHOP_CONFIG.freeDeliveryThreshold) {
+                msg += ` (Free Delivery)`;
+            }
+            msg += `%0A%0A*Customer Details:*%0A`;
+            msg += `Name: ${encodeURIComponent(name)}%0A`;
+            msg += `Phone: ${encodeURIComponent(phone)}%0A`;
+            msg += `Address: ${encodeURIComponent(address)}%0A`;
+            msg += `City: ${encodeURIComponent(city)} - ${encodeURIComponent(pincode)}%0A`;
+            msg += `%0APlease confirm my order!`;
+
+            window.open(`https://wa.me/${SHOP_CONFIG.whatsappNumber}?text=${msg}`, '_blank');
+            closeCheckoutModal();
+            closeCart();
+            showToast('Order ready! Please send the message on WhatsApp.');
+        }
+
+        let toastTimer;
+        function showToast(text) {
+            const t = document.getElementById('toast');
+            document.getElementById('toast-message').innerText = text;
+            t.classList.remove('hidden');
+            t.classList.add('toast-show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                t.classList.add('hidden');
+                t.classList.remove('toast-show');
+            }, 2500);
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // ============================================================
+        // OWNER ADMIN PANEL FUNCTIONS
+        // ============================================================
+        function openAdminLogin() {
+            document.getElementById('admin-pin-input').value = '';
+            document.getElementById('admin-pin-error').classList.add('hidden');
+            document.getElementById('admin-login-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('admin-pin-input').focus(), 100);
+        }
+
+        function closeAdminLogin() {
+            document.getElementById('admin-login-modal').classList.add('hidden');
+        }
+
+        function verifyAdminPin(e) {
+            e.preventDefault();
+            const val = document.getElementById('admin-pin-input').value.trim();
+            const activePin = SHOP_CONFIG.adminPin || ADMIN_PIN;
+            if (val === activePin) {
+                closeAdminLogin();
+                openAdminPanel();
+            } else {
+                const err = document.getElementById('admin-pin-error');
+                err.innerText = 'Incorrect PIN. Please try again.';
+                err.classList.remove('hidden');
+            }
+        }
+
+        function openAdminPanel() {
+            document.getElementById('admin-panel-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            switchAdminTab('products');
+            renderAdminProductsList();
+            hydrateAdminSettingsForm();
+        }
+
+        function closeAdminPanel() {
+            document.getElementById('admin-panel-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+            closeProductEditor();
+        }
+
+        function switchAdminTab(tab) {
+            const pTab = document.getElementById('admin-tab-products');
+            const sTab = document.getElementById('admin-tab-settings');
+            const pBtn = document.getElementById('tab-btn-products');
+            const sBtn = document.getElementById('tab-btn-settings');
+            if (tab === 'products') {
+                pTab.classList.remove('hidden');
+                sTab.classList.add('hidden');
+                pBtn.className = 'py-3.5 px-2 text-xs sm:text-sm font-bold border-b-2 border-maroon text-maroon transition';
+                sBtn.className = 'py-3.5 px-2 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-charcoal/60 hover:text-maroon transition';
+            } else {
+                pTab.classList.add('hidden');
+                sTab.classList.remove('hidden');
+                sBtn.className = 'py-3.5 px-2 text-xs sm:text-sm font-bold border-b-2 border-maroon text-maroon transition';
+                pBtn.className = 'py-3.5 px-2 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-charcoal/60 hover:text-maroon transition';
+            }
+        }
+
+        function renderAdminProductsList() {
+            document.getElementById('admin-product-count').innerText = SHOP_CONFIG.products.length;
+            const listEl = document.getElementById('admin-products-list');
+            listEl.innerHTML = SHOP_CONFIG.products.map(p => {
+                const sizeSummary = Object.entries(p.sizeVariants || {}).map(([s, v]) =>
+                    `<span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-semibold ${v.inStock ? 'bg-cream border border-sand text-charcoal' : 'bg-red-50 text-red-500 line-through'}">${s}: ${formatPrice(v.price)}</span>`
+                ).join(' ');
+                return `
+                    <div class="bg-white rounded-2xl border border-sand p-3.5 flex gap-3 shadow-xs">
+                        <img src="${p.image}" onerror="this.src='${p.fallback || 'https://placehold.co/400x500/EFEAE0/6B1D2A?text=Item'}'" class="w-20 h-24 rounded-xl object-cover shrink-0 border border-sand">
+                        <div class="flex-1 min-w-0">
+                            <p class="text-[10px] font-bold uppercase text-gold">${p.category}</p>
+                            <h5 class="font-serif font-bold text-sm text-charcoal truncate">${p.name}</h5>
+                            <div class="flex flex-wrap gap-1 mt-1.5">${sizeSummary}</div>
+                            <div class="flex gap-2 mt-3">
+                                <button onclick="openProductEditor(${p.id})" class="px-3 py-1 rounded-full bg-goldLight text-maroon hover:bg-gold hover:text-white text-[11px] font-semibold transition">
+                                    <i class="fa-solid fa-pen mr-1"></i> Edit
+                                </button>
+                                <button onclick="deleteProduct(${p.id})" class="px-3 py-1 rounded-full bg-red-50 text-red-600 hover:bg-red-600 hover:text-white text-[11px] font-semibold transition">
+                                    <i class="fa-solid fa-trash mr-1"></i> Delete
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderSizeMatrix(variants = {}) {
+            const tbody = document.getElementById('size-matrix-body');
+            tbody.innerHTML = ALL_SIZES.map(size => {
+                const v = variants[size];
+                const enabled = Boolean(v);
+                const price = v ? v.price : 999;
+                const mrp = v ? v.mrp : 1499;
+                const inStock = v ? v.inStock : true;
+                const safeId = size.replace(/\s+/g, '_');
+                return `
+                    <tr>
+                        <td class="px-3 py-2 font-bold text-charcoal">${size}</td>
+                        <td class="px-3 py-2">
+                            <input type="checkbox" id="sz-en-${safeId}" ${enabled ? 'checked' : ''} class="w-4 h-4 accent-maroon">
+                        </td>
+                        <td class="px-3 py-2">
+                            <input type="number" id="sz-pr-${safeId}" value="${price}" min="0" class="w-24 px-2 py-1 rounded-lg border border-sand bg-cream/30 text-xs">
+                        </td>
+                        <td class="px-3 py-2">
+                            <input type="number" id="sz-mrp-${safeId}" value="${mrp}" min="0" class="w-24 px-2 py-1 rounded-lg border border-sand bg-cream/30 text-xs">
+                        </td>
+                        <td class="px-3 py-2">
+                            <select id="sz-st-${safeId}" class="px-2 py-1 rounded-lg border border-sand bg-cream/30 text-xs">
+                                <option value="in" ${inStock ? 'selected' : ''}>In Stock</option>
+                                <option value="out" ${!inStock ? 'selected' : ''}>Out of Stock</option>
+                            </select>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openProductEditor(productId = null) {
+            const card = document.getElementById('product-editor-card');
+            card.classList.remove('hidden');
+            document.getElementById('edit-prod-file').value = '';
+
+            if (productId) {
+                const p = SHOP_CONFIG.products.find(x => x.id === productId);
+                document.getElementById('editor-title').innerText = 'Edit Product';
+                document.getElementById('edit-prod-id').value = p.id;
+                document.getElementById('edit-prod-name').value = p.name;
+                document.getElementById('edit-prod-category').value = p.category;
+                document.getElementById('edit-prod-badge').value = p.badge || '';
+                document.getElementById('edit-prod-desc').value = p.description || '';
+                document.getElementById('edit-prod-image').value = p.image;
+                document.getElementById('edit-prod-preview').src = p.image;
+                renderSizeMatrix(p.sizeVariants);
+            } else {
+                document.getElementById('editor-title').innerText = 'Add New Product';
+                document.getElementById('edit-prod-id').value = '';
+                document.getElementById('edit-prod-name').value = '';
+                document.getElementById('edit-prod-category').value = 'Kurtis';
+                document.getElementById('edit-prod-badge').value = 'New';
+                document.getElementById('edit-prod-desc').value = '';
+                document.getElementById('edit-prod-image').value = '';
+                document.getElementById('edit-prod-preview').src = 'https://placehold.co/400x500/EFEAE0/6B1D2A?text=New+Outfit';
+                renderSizeMatrix({
+                    "S": { price: 999, mrp: 1499, inStock: true },
+                    "M": { price: 999, mrp: 1499, inStock: true },
+                    "L": { price: 1099, mrp: 1599, inStock: true },
+                    "XL": { price: 1199, mrp: 1699, inStock: true }
+                });
+            }
+            card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function closeProductEditor() {
+            document.getElementById('product-editor-card').classList.add('hidden');
+        }
+
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                document.getElementById('edit-prod-image').value = dataUrl;
+                document.getElementById('edit-prod-preview').src = dataUrl;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveProductForm(e) {
+            e.preventDefault();
+            const idVal = document.getElementById('edit-prod-id').value;
+            const sizeVariants = {};
+            ALL_SIZES.forEach(size => {
+                const safeId = size.replace(/\s+/g, '_');
+                const enabled = document.getElementById(`sz-en-${safeId}`).checked;
+                if (enabled) {
+                    sizeVariants[size] = {
+                        price: Number(document.getElementById(`sz-pr-${safeId}`).value) || 0,
+                        mrp: Number(document.getElementById(`sz-mrp-${safeId}`).value) || 0,
+                        inStock: document.getElementById(`sz-st-${safeId}`).value === 'in'
+                    };
+                }
+            });
+
+            if (Object.keys(sizeVariants).length === 0) {
+                showToast('Please enable at least one size!');
+                return;
+            }
+
+            const imgVal = document.getElementById('edit-prod-image').value.trim() || 'https://placehold.co/400x500/EFEAE0/6B1D2A?text=Boutique';
+            const productObj = {
+                id: idVal ? Number(idVal) : Date.now(),
+                name: document.getElementById('edit-prod-name').value.trim(),
+                category: document.getElementById('edit-prod-category').value,
+                badge: document.getElementById('edit-prod-badge').value.trim(),
+                description: document.getElementById('edit-prod-desc').value.trim(),
+                image: imgVal,
+                fallback: 'https://placehold.co/400x500/EFEAE0/6B1D2A?text=Boutique',
+                sizeVariants
+            };
+
+            if (idVal) {
+                const idx = SHOP_CONFIG.products.findIndex(x => x.id === Number(idVal));
+                if (idx !== -1) SHOP_CONFIG.products[idx] = productObj;
+            } else {
+                SHOP_CONFIG.products.unshift(productObj);
+            }
+
+            selectedSizes[productObj.id] = getDefaultSize(productObj);
+            persistShopConfig();
+            renderProducts();
+            renderAdminProductsList();
+            closeProductEditor();
+            showToast('Product saved & live on storefront!');
+        }
+
+        function deleteProduct(id) {
+            SHOP_CONFIG.products = SHOP_CONFIG.products.filter(p => p.id !== id);
+            persistShopConfig();
+            renderProducts();
+            renderAdminProductsList();
+            showToast('Product deleted.');
+        }
+
+        function hydrateAdminSettingsForm() {
+            document.getElementById('set-shop-name').value = SHOP_CONFIG.name;
+            document.getElementById('set-shop-tagline').value = SHOP_CONFIG.tagline;
+            document.getElementById('set-whatsapp').value = SHOP_CONFIG.whatsappNumber;
+            document.getElementById('set-phone-display').value = SHOP_CONFIG.phoneDisplay;
+            document.getElementById('set-announcement').value = SHOP_CONFIG.announcement;
+            document.getElementById('set-free-delivery').value = SHOP_CONFIG.freeDeliveryThreshold;
+            document.getElementById('set-address').value = SHOP_CONFIG.address;
+            document.getElementById('set-hours').value = SHOP_CONFIG.hours;
+            const pinField = document.getElementById('set-new-pin');
+            if (pinField) pinField.value = '';
+        }
+
+        function saveShopSettings(e) {
+            e.preventDefault();
+            SHOP_CONFIG.name = document.getElementById('set-shop-name').value.trim();
+            SHOP_CONFIG.tagline = document.getElementById('set-shop-tagline').value.trim();
+            SHOP_CONFIG.whatsappNumber = document.getElementById('set-whatsapp').value.trim();
+            SHOP_CONFIG.phoneDisplay = document.getElementById('set-phone-display').value.trim();
+            SHOP_CONFIG.announcement = document.getElementById('set-announcement').value.trim();
+            SHOP_CONFIG.freeDeliveryThreshold = Number(document.getElementById('set-free-delivery').value) || 0;
+            SHOP_CONFIG.address = document.getElementById('set-address').value.trim();
+            SHOP_CONFIG.hours = document.getElementById('set-hours').value.trim();
+
+            const newPin = document.getElementById('set-new-pin').value.trim();
+            let pinMsg = '';
+            if (newPin.length >= 4) {
+                SHOP_CONFIG.adminPin = newPin;
+                document.getElementById('set-new-pin').value = '';
+                pinMsg = ' & Owner PIN updated!';
+            }
+
+            persistShopConfig();
+            hydrateShopInfo();
+            updateCartUI();
+            showToast('Shop settings updated live' + pinMsg);
+        }
+
+        function saveShopSettings(e) {
+            e.preventDefault();
+            SHOP_CONFIG.name = document.getElementById('set-shop-name').value.trim();
+            SHOP_CONFIG.tagline = document.getElementById('set-shop-tagline').value.trim();
+            SHOP_CONFIG.whatsappNumber = document.getElementById('set-whatsapp').value.trim();
+            SHOP_CONFIG.phoneDisplay = document.getElementById('set-phone-display').value.trim();
+            SHOP_CONFIG.announcement = document.getElementById('set-announcement').value.trim();
+            SHOP_CONFIG.freeDeliveryThreshold = Number(document.getElementById('set-free-delivery').value) || 0;
+            SHOP_CONFIG.address = document.getElementById('set-address').value.trim();
+            SHOP_CONFIG.hours = document.getElementById('set-hours').value.trim();
+
+            persistShopConfig();
+            hydrateShopInfo();
+            updateCartUI();
+            showToast('Shop settings updated live!');
+        }
+
+        function resetToDefaults() {
+            localStorage.removeItem(STORAGE_KEY);
+            SHOP_CONFIG = JSON.parse(JSON.stringify(DEFAULT_SHOP_CONFIG));
+            selectedSizes = {};
+            hydrateShopInfo();
+            renderProducts();
+            renderAdminProductsList();
+            hydrateAdminSettingsForm();
+            updateCartUI();
+            showToast('Reset to demo defaults!');
+        }
+
+        window.onload = function() {
+            hydrateShopInfo();
+            renderProducts();
+            updateCartUI();
+        };
+    </script>
+</body>
+</html>

@@ -730,6 +730,13 @@
                             <label class="block text-xs font-semibold text-charcoal mb-1">Opening Hours</label>
                             <input type="text" id="set-hours" class="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-cream/40 text-sm focus:outline-none focus:border-maroon">
                         </div>
+                        <div class="p-3.5 rounded-2xl bg-goldLight/40 border border-gold/40">
+                            <label class="block text-xs font-bold text-maroon mb-1">
+                                <i class="fa-solid fa-key mr-1"></i> Change Owner Login PIN (Admin Only)
+                            </label>
+                            <input type="password" id="set-new-pin" minlength="4" maxlength="6" placeholder="Leave blank to keep current PIN (default: 1234)" class="w-full px-3.5 py-2 rounded-xl border border-sand bg-white text-sm focus:outline-none focus:border-maroon">
+                            <p class="text-[11px] text-charcoal/60 mt-1">Only share this PIN with the shop owner.</p>
+                        </div>
                         <div>
                             <label class="block text-xs font-semibold text-charcoal mb-2">Website Color Theme (5 Types)</label>
                             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5" id="theme-picker-grid">
@@ -778,6 +785,7 @@
             name: "Vasundhara Boutique",
             tagline: "Saree, Kurti & Festive Wear",
             theme: "maroon",
+            adminPin: "1234",
             announcement: "Free Delivery above ₹1,499 | Easy 7-Day Exchange",
             whatsappNumber: "919876543210",
             phoneDisplay: "+91 98765 43210",
@@ -1309,11 +1317,14 @@
         function verifyAdminPin(e) {
             e.preventDefault();
             const val = document.getElementById('admin-pin-input').value.trim();
-            if (val === ADMIN_PIN) {
+            const activePin = SHOP_CONFIG.adminPin || ADMIN_PIN;
+            if (val === activePin) {
                 closeAdminLogin();
                 openAdminPanel();
             } else {
-                document.getElementById('admin-pin-error').classList.remove('hidden');
+                const err = document.getElementById('admin-pin-error');
+                err.innerText = 'Incorrect PIN. Please try again.';
+                err.classList.remove('hidden');
             }
         }
 
@@ -1525,6 +1536,33 @@
             document.getElementById('set-free-delivery').value = SHOP_CONFIG.freeDeliveryThreshold;
             document.getElementById('set-address').value = SHOP_CONFIG.address;
             document.getElementById('set-hours').value = SHOP_CONFIG.hours;
+            const pinField = document.getElementById('set-new-pin');
+            if (pinField) pinField.value = '';
+        }
+
+        function saveShopSettings(e) {
+            e.preventDefault();
+            SHOP_CONFIG.name = document.getElementById('set-shop-name').value.trim();
+            SHOP_CONFIG.tagline = document.getElementById('set-shop-tagline').value.trim();
+            SHOP_CONFIG.whatsappNumber = document.getElementById('set-whatsapp').value.trim();
+            SHOP_CONFIG.phoneDisplay = document.getElementById('set-phone-display').value.trim();
+            SHOP_CONFIG.announcement = document.getElementById('set-announcement').value.trim();
+            SHOP_CONFIG.freeDeliveryThreshold = Number(document.getElementById('set-free-delivery').value) || 0;
+            SHOP_CONFIG.address = document.getElementById('set-address').value.trim();
+            SHOP_CONFIG.hours = document.getElementById('set-hours').value.trim();
+
+            const newPin = document.getElementById('set-new-pin').value.trim();
+            let pinMsg = '';
+            if (newPin.length >= 4) {
+                SHOP_CONFIG.adminPin = newPin;
+                document.getElementById('set-new-pin').value = '';
+                pinMsg = ' & Owner PIN updated!';
+            }
+
+            persistShopConfig();
+            hydrateShopInfo();
+            updateCartUI();
+            showToast('Shop settings updated live' + pinMsg);
         }
 
         function saveShopSettings(e) {
